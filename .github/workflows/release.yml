@@ -92,26 +92,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: macOS arm64
-            os: macos-15
-            arch: arm64
-            runner_arch: arm64
-            artifact: mac-arm64
-            platform: macos
-            dist: dist:mac
-          - name: macOS Intel x64
-            os: macos-15-intel
-            arch: x64
-            runner_arch: x86_64
-            artifact: mac-x64
-            platform: macos
-            dist: dist:mac
-          - name: Windows x64
-            os: windows-latest
-            arch: x64
-            artifact: windows-x64
-            platform: windows
-            dist: dist:win
+          # macOS and Windows lanes are not enabled in this fork; a job-level
+          # `if:` cannot read `matrix`, so the platform rows live here only.
           - name: Linux x64
             # host-core is compiled with cargo-zigbuild pinned to glibc 2.28
             # (see the "Build host-core with zigbuild" step below), so the
@@ -613,6 +595,12 @@ jobs:
         working-directory: dist
         run: |
           set -euo pipefail
+          # macOS lanes are not enabled in this fork, so no latest-mac-*.yml
+          # is uploaded; skip the merge instead of aborting the release.
+          if ! compgen -G 'latest-mac-*.yml' >/dev/null; then
+            echo 'No macOS updater feeds to merge.'
+            exit 0
+          fi
           ruby <<'RUBY'
           require "yaml"
 

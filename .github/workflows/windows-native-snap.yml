@@ -26,6 +26,8 @@ permissions:
 
 jobs:
   native-snap:
+    # macOS and Windows targets are not enabled in this fork.
+    if: false
     name: Interactive baseline / candidate / frame pixels
     runs-on: windows-latest
     timeout-minutes: 45

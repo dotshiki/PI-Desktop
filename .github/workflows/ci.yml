@@ -88,6 +88,8 @@ jobs:
         run: cargo test -p host-core --locked
 
   rust-windows:
+    # macOS and Windows targets are not enabled in this fork.
+    if: false
     name: Rust host-core Windows / transcript cache E2E
     runs-on: windows-latest
     timeout-minutes: 45
